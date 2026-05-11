@@ -1,0 +1,36 @@
+# 钉钉AI表格年报数据填充工具 - 配置文件
+# 使用前请修改以下配置项
+
+dingtalk:
+  app_key: "dingkrwl72tqfsl781ns"          # 钉钉企业内部应用的AppKey
+  app_secret: "XcPgi6KsK1dU9cor1gANWQuYSym-yxw71xy8xeA1hufW-1QYX0XXK8_QM76vQSqB"    # 钉钉企业内部应用的AppSecret
+  operator_phone: "15811300369"                       # 你的钉钉绑定手机号（用于获取操作凭证operatorId）
+  active_profile: "prod"                   # 默认使用的配置（可通过 --profile 覆盖）
+
+  # 多套AI表格配置
+  profiles:
+    prod:                                  # 原表
+      base_id: "XPwkYGxZV3RXKXG3IvwQwBnaWAgozOKL"
+
+    copy:                                  # 复制的新表
+      base_id: "dQPGYqjpJYg0j0wdHZ3k2zBaWakx1Z5N"
+
+  # 各表 sheetId（两套表共用相同的 sheetId）
+  scale_sheet_id: "EItajai"                # 规模信息表
+  client_info_sheet_id: "twZzETT"          # 客户信息表（用于解析关联客户名称）
+  client_profile_sheet_id: "hERWDMS"       # 客户基础画像表（打标目标表）
+  tag_library_sheet_id: "OnAMzYA"          # 标签值库
+  tag_asset_scale_id: "Tvr44K9mtQ"         # "资产规模档位"标签记录ID
+
+claude:
+  api_key: "sk-50b210fd06654e228bf4c85278174b95"   # Anthropic API Key
+  model: "deepseek-v4-flash"  # 模型名称
+
+# 客户名称到股票代码映射文件
+client_mapping_file: "clients.csv"
+
+# 年报下载缓存目录
+pdf_cache_dir: "pdf_cache"
+
+# 日志级别: DEBUG, INFO, WARNING, ERROR
+log_level: "INFO"
